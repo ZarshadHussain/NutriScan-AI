@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class HomeActivity extends AppCompatActivity {
     private TextView tvWelcome, tvCalories;
@@ -33,5 +34,25 @@ public class HomeActivity extends AppCompatActivity {
             startActivity(new Intent(this, LoginActivity.class));
             finish();
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadUser();
+    }
+
+    private void loadUser() {
+        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        FirebaseFirestore.getInstance().collection("users").document(uid).get()
+                .addOnSuccessListener(doc -> {
+                    if (!doc.exists()) return;
+                    tvWelcome.setText("Welcome, " + doc.getString("name"));
+                    Long goal = doc.getLong("dailyCalorieGoal");
+                    int g = goal == null ? 2000 : goal.intValue();
+                    tvCalories.setText("0 / " + g + " kcal");
+                    progressCalories.setMax(g);
+                    progressCalories.setProgress(0);
+                });
     }
 }
