@@ -1,8 +1,10 @@
 package com.example.nutriscan;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class HomeActivity extends AppCompatActivity {
     private TextView tvWelcome, tvCalories;
@@ -16,5 +18,20 @@ public class HomeActivity extends AppCompatActivity {
         tvWelcome = findViewById(R.id.tvWelcome);
         tvCalories = findViewById(R.id.tvCalories);
         progressCalories = findViewById(R.id.progressCalories);
+
+        findViewById(R.id.btnScan).setOnClickListener(v ->
+                startActivity(new Intent(this, ScanActivity.class)));
+        findViewById(R.id.btnHistory).setOnClickListener(v ->
+                Toast.makeText(this, "History coming soon", Toast.LENGTH_SHORT).show());
+        findViewById(R.id.btnProfile).setOnClickListener(v ->
+                startActivity(new Intent(this, ProfileActivity.class)));
+        findViewById(R.id.btnWeekly).setOnClickListener(v ->
+                startActivity(new Intent(this, WeeklyActivity.class)));
+
+        findViewById(R.id.btnLogout).setOnClickListener(v -> {
+            FirebaseAuth.getInstance().signOut();
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+        });
     }
 }
