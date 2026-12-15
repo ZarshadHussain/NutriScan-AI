@@ -39,5 +39,13 @@ public class LoginActivity extends AppCompatActivity {
             Toast.makeText(this, "Email aur password likhein", Toast.LENGTH_SHORT).show();
             return;
         }
+
+        auth.signInWithEmailAndPassword(email, pass)
+                .addOnSuccessListener(r -> {
+                    startActivity(new Intent(this, HomeActivity.class));
+                    finish();
+                })
+                .addOnFailureListener(e ->
+                        Toast.makeText(this, "Login fail: " + e.getMessage(), Toast.LENGTH_LONG).show());
     }
 }
