@@ -9,12 +9,13 @@ nutrition information using Google Gemini AI.
 - Scan history with delete option
 - Weekly nutrition summary
 - User profile
+- Food image verification using Google ML Kit image labeling
 
 ## Tech Stack
 - Java, Android Studio
 - Firebase Authentication
 - Google Gemini API
-- Google ML Kit
+- Google ML Kit (Image Labeling)
 ## Setup
 1. Clone the repository
 2. Add your own `google-services.json` in the `app/` folder
