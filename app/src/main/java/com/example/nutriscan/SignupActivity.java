@@ -1,6 +1,7 @@
 package com.example.nutriscan;
 
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
@@ -31,5 +32,11 @@ public class SignupActivity extends AppCompatActivity {
         String name = etName.getText().toString().trim();
         String email = etEmail.getText().toString().trim();
         String pass = etPassword.getText().toString().trim();
+
+        if (TextUtils.isEmpty(name) || TextUtils.isEmpty(email) || pass.length() < 6) {
+            Toast.makeText(this, "Please fill all fields (password must be at least 6 characters)",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
     }
 }
