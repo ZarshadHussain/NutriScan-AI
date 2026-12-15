@@ -14,7 +14,7 @@ nutrition information using Google Gemini AI.
 - Java, Android Studio
 - Firebase Authentication
 - Google Gemini API
-
+- Google ML Kit
 ## Setup
 1. Clone the repository
 2. Add your own `google-services.json` in the `app/` folder
