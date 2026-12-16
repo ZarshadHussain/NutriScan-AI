@@ -1,4 +1,5 @@
-﻿package com.example.nutriscan;
+package com.example.nutriscan;
+
 import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.TextView;
@@ -16,26 +17,32 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import java.text.SimpleDateFormat;
 import java.util.*;
+
 public class WeeklyActivity extends AppCompatActivity {
     private BarChart chart;
     private TextView tvAvg, tvTotal, tvInsight;
     private final int[] totals = new int[7];
     private final String[] labels = new String[7];
     private int goal = 2000;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_weekly);
+
         chart = findViewById(R.id.barChart);
         tvAvg = findViewById(R.id.tvAvg);
         tvTotal = findViewById(R.id.tvTotal);
         tvInsight = findViewById(R.id.tvInsight);
         findViewById(R.id.btnInsight).setOnClickListener(v -> askAI());
+
         loadData();
     }
+
     private void loadData() {
         String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
         FirebaseFirestore db = FirebaseFirestore.getInstance();
+
         SimpleDateFormat keyFmt = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
         SimpleDateFormat dayFmt = new SimpleDateFormat("EEE", Locale.getDefault());
         final String[] keys = new String[7];
@@ -45,9 +52,11 @@ public class WeeklyActivity extends AppCompatActivity {
             keys[i] = keyFmt.format(c.getTime());
             labels[i] = dayFmt.format(c.getTime());
         }
+
         db.collection("users").document(uid).get().addOnSuccessListener(doc -> {
             Long g = doc.getLong("dailyCalorieGoal");
             if (g != null) goal = g.intValue();
+
             db.collection("users").document(uid).collection("scans")
                     .whereGreaterThanOrEqualTo("dateKey", keys[0]).get()
                     .addOnSuccessListener(snap -> {
@@ -55,18 +64,16 @@ public class WeeklyActivity extends AppCompatActivity {
                             String k = s.getString("dateKey");
                             Long cal = s.getLong("calories");
                             for (int i = 0; i < 7; i++) {
-                                if (keys[i].equals(k) && cal != null) {
-                                    totals[i] += cal.intValue();
-                                }
+                                if (keys[i].equals(k) && cal != null) totals[i] += cal.intValue();
                             }
                         }
                         showChart();
                     })
                     .addOnFailureListener(e -> Toast.makeText(this,
-                            "Could not load data: " + e.getMessage(),
-                            Toast.LENGTH_LONG).show());
+                            "Could not load data: " + e.getMessage(), Toast.LENGTH_LONG).show());
         });
     }
+
     private void showChart() {
         List<BarEntry> entries = new ArrayList<>();
         int sum = 0;
@@ -76,17 +83,20 @@ public class WeeklyActivity extends AppCompatActivity {
         }
         tvTotal.setText(sum + " kcal");
         tvAvg.setText((sum / 7) + " kcal");
+
         BarDataSet set = new BarDataSet(entries, "Calories");
         set.setColor(Color.parseColor("#2E7D32"));
         set.setValueTextSize(11f);
         BarData data = new BarData(set);
         data.setBarWidth(0.6f);
         chart.setData(data);
+
         XAxis x = chart.getXAxis();
         x.setPosition(XAxis.XAxisPosition.BOTTOM);
         x.setValueFormatter(new IndexAxisValueFormatter(labels));
         x.setGranularity(1f);
         x.setDrawGridLines(false);
+
         chart.getAxisRight().setEnabled(false);
         chart.getAxisLeft().setAxisMinimum(0f);
         chart.getAxisLeft().removeAllLimitLines();
@@ -96,26 +106,28 @@ public class WeeklyActivity extends AppCompatActivity {
         ll.enableDashedLine(10f, 8f, 0f);
         ll.setTextColor(Color.parseColor("#C62828"));
         chart.getAxisLeft().addLimitLine(ll);
+
         chart.getDescription().setEnabled(false);
         chart.getLegend().setEnabled(false);
         chart.animateY(800);
         chart.invalidate();
     }
+
     private void askAI() {
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 7; i++) {
-            sb.append(labels[i]).append(": ").append(totals[i]).append(" kcal, ");
-        }
+        for (int i = 0; i < 7; i++) sb.append(labels[i]).append(": ").append(totals[i]).append(" kcal, ");
         String prompt = "You are a friendly nutrition coach. My daily calorie goal is " + goal
                 + " kcal. My calories for the last 7 days: " + sb
                 + "Give me a short weekly analysis and exactly 3 practical tips in simple English. "
                 + "Use plain text, no markdown symbols, under 90 words.";
+
         tvInsight.setText("AI is analysing your week...");
         GeminiHelper.askText(prompt, new GeminiHelper.TextCallback() {
             @Override
             public void onSuccess(String text) {
                 runOnUiThread(() -> tvInsight.setText(text));
             }
+
             @Override
             public void onError(String message) {
                 runOnUiThread(() -> tvInsight.setText("AI error: " + message));
