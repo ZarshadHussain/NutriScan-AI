@@ -1,11 +1,12 @@
 package com.example.nutriscan;
-
+import com.example.nutriscan.BuildConfig;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.util.Base64;
 import okhttp3.*;
+import org.json.JSONArray;
 import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -41,6 +42,45 @@ public class GeminiHelper {
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(60, TimeUnit.SECONDS)
             .build();
+
+    public static void analyze(Context ctx, Uri uri, Callback cb) {
+        new Thread(() -> {
+            try {
+                String base64 = encodeImage(ctx, uri);
+
+                JSONObject inline = new JSONObject()
+                        .put("mime_type", "image/jpeg")
+                        .put("data", base64);
+                JSONArray parts = new JSONArray()
+                        .put(new JSONObject().put("text", PROMPT))
+                        .put(new JSONObject().put("inline_data", inline));
+                JSONObject body = new JSONObject()
+                        .put("contents", new JSONArray().put(new JSONObject().put("parts", parts)))
+                        .put("generationConfig", new JSONObject().put("response_mime_type", "application/json"));
+
+                Request request = new Request.Builder()
+                        .url(URL)
+                        .addHeader("x-goog-api-key", BuildConfig.GEMINI_API_KEY)
+                        .post(RequestBody.create(body.toString(), MediaType.parse("application/json")))
+                        .build();
+
+                try (Response response = client.newCall(request).execute()) {
+                    String resp = response.body() != null ? response.body().string() : "";
+                    if (!response.isSuccessful()) {
+                        cb.onError("API error " + response.code() + ": " + resp);
+                        return;
+                    }
+                    String text = new JSONObject(resp)
+                            .getJSONArray("candidates").getJSONObject(0)
+                            .getJSONObject("content").getJSONArray("parts")
+                            .getJSONObject(0).getString("text");
+                    cb.onSuccess(new JSONObject(text.trim()));
+                }
+            } catch (Exception e) {
+                cb.onError(e.getMessage() == null ? "Unknown error" : e.getMessage());
+            }
+        }).start();
+    }
 
     private static String encodeImage(Context ctx, Uri uri) throws IOException {
         InputStream in = ctx.getContentResolver().openInputStream(uri);
