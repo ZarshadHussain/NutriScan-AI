@@ -102,5 +102,24 @@ public class WeeklyActivity extends AppCompatActivity {
         chart.invalidate();
     }
     private void askAI() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 7; i++) {
+            sb.append(labels[i]).append(": ").append(totals[i]).append(" kcal, ");
+        }
+        String prompt = "You are a friendly nutrition coach. My daily calorie goal is " + goal
+                + " kcal. My calories for the last 7 days: " + sb
+                + "Give me a short weekly analysis and exactly 3 practical tips in simple English. "
+                + "Use plain text, no markdown symbols, under 90 words.";
+        tvInsight.setText("AI is analysing your week...");
+        GeminiHelper.askText(prompt, new GeminiHelper.TextCallback() {
+            @Override
+            public void onSuccess(String text) {
+                runOnUiThread(() -> tvInsight.setText(text));
+            }
+            @Override
+            public void onError(String message) {
+                runOnUiThread(() -> tvInsight.setText("AI error: " + message));
+            }
+        });
     }
 }
