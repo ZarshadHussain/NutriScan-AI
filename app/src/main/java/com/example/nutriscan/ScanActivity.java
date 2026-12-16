@@ -7,9 +7,15 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
+import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.label.ImageLabel;
+import com.google.mlkit.vision.label.ImageLabeler;
+import com.google.mlkit.vision.label.ImageLabeling;
+import com.google.mlkit.vision.label.defaults.ImageLabelerOptions;
 import java.io.File;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 public class ScanActivity extends AppCompatActivity {
     private ImageView ivPreview;
@@ -67,5 +73,47 @@ public class ScanActivity extends AppCompatActivity {
     private void showImage(Uri uri) {
         selectedUri = uri;
         ivPreview.setImageURI(uri);
+        btnAnalyze.setEnabled(true);
+        lastResult = null;
+        btnSave.setEnabled(false);
+        tvResult.setText("");
+        tvStatus.setText("Analyzing photo...");
+        tvLabels.setText("");
+        checkWithMLKit(uri);
+    }
+
+    // On-device ML Kit model: works without internet
+    private void checkWithMLKit(Uri uri) {
+        try {
+            InputImage image = InputImage.fromFilePath(this, uri);
+            ImageLabeler labeler = ImageLabeling.getClient(ImageLabelerOptions.DEFAULT_OPTIONS);
+
+            labeler.process(image)
+                    .addOnSuccessListener(labels -> {
+                        boolean isFood = false;
+                        StringBuilder sb = new StringBuilder();
+                        int count = 0;
+                        for (ImageLabel l : labels) {
+                            String text = l.getText().toLowerCase(Locale.ROOT);
+                            if (FOOD_WORDS.contains(text)) isFood = true;
+                            if (count < 5) {
+                                sb.append(l.getText()).append(" (")
+                                        .append(Math.round(l.getConfidence() * 100))
+                                        .append("%)\n");
+                                count++;
+                            }
+                        }
+                        if (isFood) {
+                            tvStatus.setText("Food detected \u2713");
+                        } else {
+                            tvStatus.setText("No food detected. Try another photo.");
+                        }
+                        tvLabels.setText(sb.toString().trim());
+                    })
+                    .addOnFailureListener(e ->
+                            tvStatus.setText("Analysis failed: " + e.getMessage()));
+        } catch (Exception e) {
+            tvStatus.setText("Could not read image: " + e.getMessage());
+        }
     }
 }
