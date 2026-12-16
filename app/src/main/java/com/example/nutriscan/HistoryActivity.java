@@ -1,7 +1,9 @@
 ﻿package com.example.nutriscan;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -31,7 +33,13 @@ public class HistoryActivity extends AppCompatActivity {
         String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
         scans = FirebaseFirestore.getInstance()
                 .collection("users").document(uid).collection("scans");
-        adapter = new HistoryAdapter(items, (item, pos) -> {});
+        adapter = new HistoryAdapter(items, (item, pos) ->
+                new AlertDialog.Builder(this)
+                        .setTitle("Delete scan")
+                        .setMessage("Remove \"" + item.foodName + "\" from history?")
+                        .setPositiveButton("Delete", (d, w) -> deleteItem(item))
+                        .setNegativeButton("Cancel", null)
+                        .show());
         rv.setAdapter(adapter);
         loadHistory();
     }
@@ -57,11 +65,32 @@ public class HistoryActivity extends AppCompatActivity {
                         items.add(it);
                     }
                     adapter.notifyDataSetChanged();
+                    refreshState();
                 })
                 .addOnFailureListener(e ->
                         Toast.makeText(this,
                                 "Could not load history: " + e.getMessage(),
                                 Toast.LENGTH_LONG).show());
+    }
+    private void deleteItem(ScanItem item) {
+        scans.document(item.id).delete()
+                .addOnSuccessListener(a -> {
+                    int idx = items.indexOf(item);
+                    if (idx >= 0) {
+                        items.remove(idx);
+                        adapter.notifyItemRemoved(idx);
+                    }
+                    refreshState();
+                })
+                .addOnFailureListener(e ->
+                        Toast.makeText(this,
+                                "Delete failed: " + e.getMessage(),
+                                Toast.LENGTH_LONG).show());
+    }
+    private void refreshState() {
+        tvEmpty.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
+        tvCount.setText(items.size()
+                + (items.size() == 1 ? " scan" : " scans") + " saved");
     }
     private double num(Double d) {
         return d == null ? 0 : d;
