@@ -31,5 +31,28 @@ public class ProfileActivity extends AppCompatActivity {
             if (doc.getDouble("height") != null) etHeight.setText(String.valueOf(doc.getDouble("height")));
             if (doc.getLong("dailyCalorieGoal") != null) etGoal.setText(String.valueOf(doc.getLong("dailyCalorieGoal")));
         });
+        findViewById(R.id.btnSaveProfile).setOnClickListener(v -> saveProfile());
+    }
+    private void saveProfile() {
+        String name = etName.getText().toString().trim();
+        String w = etWeight.getText().toString().trim();
+        String h = etHeight.getText().toString().trim();
+        String g = etGoal.getText().toString().trim();
+        if (TextUtils.isEmpty(name) || TextUtils.isEmpty(g)) {
+            Toast.makeText(this, "Name and calorie goal are required", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Map<String, Object> data = new HashMap<>();
+        data.put("name", name);
+        data.put("dailyCalorieGoal", Long.parseLong(g));
+        if (!TextUtils.isEmpty(w)) data.put("weight", Double.parseDouble(w));
+        if (!TextUtils.isEmpty(h)) data.put("height", Double.parseDouble(h));
+        db.collection("users").document(uid).update(data)
+                .addOnSuccessListener(a -> {
+                    Toast.makeText(this, "Profile saved", Toast.LENGTH_SHORT).show();
+                    finish();
+                })
+                .addOnFailureListener(e ->
+                        Toast.makeText(this, "Save failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
     }
 }
