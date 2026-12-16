@@ -1,12 +1,15 @@
 
 package com.example.nutriscan;
 
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
+import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
-public class HistoryAdapter {
+public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.VH> {
 
     public interface OnDelete {
         void onDelete(ScanItem item, int position);
@@ -20,6 +23,15 @@ public class HistoryAdapter {
         this.listener = listener;
     }
 
+    @NonNull
+    @Override
+    public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View v = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_history, parent, false);
+        return new VH(v);
+    }
+
+    @Override
     public int getItemCount() {
         return items.size();
     }
