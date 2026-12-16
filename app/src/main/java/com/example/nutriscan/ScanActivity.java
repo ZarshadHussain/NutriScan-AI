@@ -53,7 +53,9 @@ public class ScanActivity extends AppCompatActivity {
         tvLabels = findViewById(R.id.tvLabels);
         tvResult = findViewById(R.id.tvResult);
         btnAnalyze = findViewById(R.id.btnAnalyze);
+        btnAnalyze.setOnClickListener(v -> analyzeWithGemini());
         btnSave = findViewById(R.id.btnSave);
+        btnSave.setOnClickListener(v -> saveToHistory());
 
         findViewById(R.id.btnCamera).setOnClickListener(v -> openCamera());
         findViewById(R.id.btnGallery).setOnClickListener(v -> galleryLauncher.launch("image/*"));
@@ -115,5 +117,65 @@ public class ScanActivity extends AppCompatActivity {
         } catch (Exception e) {
             tvStatus.setText("Could not read image: " + e.getMessage());
         }
+    }
+    private void analyzeWithGemini() {
+        if (selectedUri == null) return;
+        btnAnalyze.setEnabled(false);
+        tvResult.setText("AI is analyzing your food...");
+
+        GeminiHelper.analyze(this, selectedUri, new GeminiHelper.Callback() {
+            @Override
+            public void onSuccess(org.json.JSONObject r) {
+                runOnUiThread(() -> {
+                    btnAnalyze.setEnabled(true);
+                    lastResult = r;
+                    btnSave.setEnabled(!"Not food".equalsIgnoreCase(r.optString("foodName")));
+                    tvResult.setText(
+                            r.optString("foodName") + " (" + r.optString("servingSize") + ")\n\n"
+                                    + "Calories: " + r.optInt("calories") + " kcal\n"
+                                    + "Protein: " + r.optDouble("protein") + " g\n"
+                                    + "Carbs: " + r.optDouble("carbs") + " g\n"
+                                    + "Fats: " + r.optDouble("fats") + " g\n\n"
+                                    + "Tip: " + r.optString("advice"));
+                });
+            }
+
+            @Override
+            public void onError(String message) {
+                runOnUiThread(() -> {
+                    btnAnalyze.setEnabled(true);
+                    tvResult.setText("AI error: " + message);
+                });
+            }
+        });
+    }
+
+    private void saveToHistory() {
+        if (lastResult == null) return;
+        com.google.firebase.auth.FirebaseUser u =
+                com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
+        if (u == null) return;
+
+        java.util.Map<String, Object> d = new java.util.HashMap<>();
+        d.put("foodName", lastResult.optString("foodName"));
+        d.put("servingSize", lastResult.optString("servingSize"));
+        d.put("calories", (long) lastResult.optInt("calories"));
+        d.put("protein", lastResult.optDouble("protein"));
+        d.put("carbs", lastResult.optDouble("carbs"));
+        d.put("fats", lastResult.optDouble("fats"));
+        d.put("advice", lastResult.optString("advice"));
+        d.put("timestamp", com.google.firebase.Timestamp.now());
+        d.put("dateKey", new java.text.SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                .format(new java.util.Date()));
+
+        btnSave.setEnabled(false);
+        com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                .collection("users").document(u.getUid()).collection("scans").add(d)
+                .addOnSuccessListener(ref ->
+                        Toast.makeText(this, "Saved to history", Toast.LENGTH_SHORT).show())
+                .addOnFailureListener(e -> {
+                    btnSave.setEnabled(true);
+                    Toast.makeText(this, "Save failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                });
     }
 }
