@@ -1,4 +1,5 @@
-﻿package com.example.nutriscan;
+package com.example.nutriscan;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
@@ -17,22 +18,27 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+
 public class HistoryActivity extends AppCompatActivity {
     private final List<ScanItem> items = new ArrayList<>();
     private HistoryAdapter adapter;
     private TextView tvEmpty, tvCount;
     private CollectionReference scans;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_history);
+
         tvEmpty = findViewById(R.id.tvEmpty);
         tvCount = findViewById(R.id.tvCount);
         RecyclerView rv = findViewById(R.id.rvHistory);
         rv.setLayoutManager(new LinearLayoutManager(this));
+
         String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
         scans = FirebaseFirestore.getInstance()
                 .collection("users").document(uid).collection("scans");
+
         adapter = new HistoryAdapter(items, (item, pos) ->
                 new AlertDialog.Builder(this)
                         .setTitle("Delete scan")
@@ -41,14 +47,15 @@ public class HistoryActivity extends AppCompatActivity {
                         .setNegativeButton("Cancel", null)
                         .show());
         rv.setAdapter(adapter);
+
         loadHistory();
     }
+
     private void loadHistory() {
         scans.orderBy("timestamp", Query.Direction.DESCENDING).get()
                 .addOnSuccessListener(snap -> {
                     items.clear();
-                    SimpleDateFormat fmt = new SimpleDateFormat(
-                            "dd MMM yyyy, hh:mm a", Locale.getDefault());
+                    SimpleDateFormat fmt = new SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault());
                     for (QueryDocumentSnapshot doc : snap) {
                         ScanItem it = new ScanItem();
                         it.id = doc.getId();
@@ -68,10 +75,10 @@ public class HistoryActivity extends AppCompatActivity {
                     refreshState();
                 })
                 .addOnFailureListener(e ->
-                        Toast.makeText(this,
-                                "Could not load history: " + e.getMessage(),
+                        Toast.makeText(this, "Could not load history: " + e.getMessage(),
                                 Toast.LENGTH_LONG).show());
     }
+
     private void deleteItem(ScanItem item) {
         scans.document(item.id).delete()
                 .addOnSuccessListener(a -> {
@@ -83,16 +90,14 @@ public class HistoryActivity extends AppCompatActivity {
                     refreshState();
                 })
                 .addOnFailureListener(e ->
-                        Toast.makeText(this,
-                                "Delete failed: " + e.getMessage(),
+                        Toast.makeText(this, "Delete failed: " + e.getMessage(),
                                 Toast.LENGTH_LONG).show());
     }
+
     private void refreshState() {
         tvEmpty.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
-        tvCount.setText(items.size()
-                + (items.size() == 1 ? " scan" : " scans") + " saved");
+        tvCount.setText(items.size() + (items.size() == 1 ? " scan" : " scans") + " saved");
     }
-    private double num(Double d) {
-        return d == null ? 0 : d;
-    }
+
+    private double num(Double d) { return d == null ? 0 : d; }
 }
