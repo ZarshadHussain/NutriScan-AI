@@ -18,11 +18,42 @@ public class GeminiHelper {
     public interface Callback {
         void onSuccess(JSONObject result);
         void onError(String message);
-    }
 
+    }
     public interface TextCallback {
         void onSuccess(String text);
         void onError(String message);
+    }
+
+    public static void askText(String prompt, TextCallback cb) {
+        new Thread(() -> {
+            try {
+                JSONArray parts = new JSONArray().put(new JSONObject().put("text", prompt));
+                JSONObject body = new JSONObject().put("contents",
+                        new JSONArray().put(new JSONObject().put("parts", parts)));
+
+                Request request = new Request.Builder()
+                        .url(URL)
+                        .addHeader("x-goog-api-key", BuildConfig.GEMINI_API_KEY)
+                        .post(RequestBody.create(body.toString(), MediaType.parse("application/json")))
+                        .build();
+
+                try (Response response = client.newCall(request).execute()) {
+                    String resp = response.body() != null ? response.body().string() : "";
+                    if (!response.isSuccessful()) {
+                        cb.onError("API error " + response.code() + ": " + resp);
+                        return;
+                    }
+                    String text = new JSONObject(resp)
+                            .getJSONArray("candidates").getJSONObject(0)
+                            .getJSONObject("content").getJSONArray("parts")
+                            .getJSONObject(0).getString("text");
+                    cb.onSuccess(text.trim());
+                }
+            } catch (Exception e) {
+                cb.onError(e.getMessage() == null ? "Unknown error" : e.getMessage());
+            }
+        }).start();
     }
 
     private static final String MODEL = "gemini-3.5-flash-lite";
