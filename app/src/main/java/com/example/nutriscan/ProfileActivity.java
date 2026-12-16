@@ -19,5 +19,17 @@ public class ProfileActivity extends AppCompatActivity {
         db = FirebaseFirestore.getInstance();
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         uid = user.getUid();
+        ((TextView) findViewById(R.id.tvEmail)).setText(user.getEmail());
+        etName = findViewById(R.id.etName);
+        etWeight = findViewById(R.id.etWeight);
+        etHeight = findViewById(R.id.etHeight);
+        etGoal = findViewById(R.id.etGoal);
+        db.collection("users").document(uid).get().addOnSuccessListener(doc -> {
+            if (!doc.exists()) return;
+            etName.setText(doc.getString("name"));
+            if (doc.getDouble("weight") != null) etWeight.setText(String.valueOf(doc.getDouble("weight")));
+            if (doc.getDouble("height") != null) etHeight.setText(String.valueOf(doc.getDouble("height")));
+            if (doc.getLong("dailyCalorieGoal") != null) etGoal.setText(String.valueOf(doc.getLong("dailyCalorieGoal")));
+        });
     }
 }
