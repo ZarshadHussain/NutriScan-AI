@@ -1,7 +1,15 @@
 package com.example.nutriscan;
 
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
+import android.util.Base64;
 import okhttp3.*;
 import org.json.JSONObject;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.concurrent.TimeUnit;
 
 public class GeminiHelper {
@@ -33,4 +41,19 @@ public class GeminiHelper {
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(60, TimeUnit.SECONDS)
             .build();
+
+    private static String encodeImage(Context ctx, Uri uri) throws IOException {
+        InputStream in = ctx.getContentResolver().openInputStream(uri);
+        Bitmap bmp = BitmapFactory.decodeStream(in);
+        if (in != null) in.close();
+
+        int max = 1024;
+        float scale = Math.min(1f, (float) max / Math.max(bmp.getWidth(), bmp.getHeight()));
+        Bitmap small = Bitmap.createScaledBitmap(bmp,
+                Math.round(bmp.getWidth() * scale), Math.round(bmp.getHeight() * scale), true);
+
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        small.compress(Bitmap.CompressFormat.JPEG, 85, out);
+        return Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP);
+    }
 }
