@@ -1,9 +1,16 @@
 ﻿package com.example.nutriscan;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.github.mikephil.charting.charts.BarChart;
+import com.github.mikephil.charting.components.LimitLine;
+import com.github.mikephil.charting.components.XAxis;
+import com.github.mikephil.charting.data.BarData;
+import com.github.mikephil.charting.data.BarDataSet;
+import com.github.mikephil.charting.data.BarEntry;
+import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
@@ -53,11 +60,46 @@ public class WeeklyActivity extends AppCompatActivity {
                                 }
                             }
                         }
+                        showChart();
                     })
                     .addOnFailureListener(e -> Toast.makeText(this,
                             "Could not load data: " + e.getMessage(),
                             Toast.LENGTH_LONG).show());
         });
+    }
+    private void showChart() {
+        List<BarEntry> entries = new ArrayList<>();
+        int sum = 0;
+        for (int i = 0; i < 7; i++) {
+            entries.add(new BarEntry(i, totals[i]));
+            sum += totals[i];
+        }
+        tvTotal.setText(sum + " kcal");
+        tvAvg.setText((sum / 7) + " kcal");
+        BarDataSet set = new BarDataSet(entries, "Calories");
+        set.setColor(Color.parseColor("#2E7D32"));
+        set.setValueTextSize(11f);
+        BarData data = new BarData(set);
+        data.setBarWidth(0.6f);
+        chart.setData(data);
+        XAxis x = chart.getXAxis();
+        x.setPosition(XAxis.XAxisPosition.BOTTOM);
+        x.setValueFormatter(new IndexAxisValueFormatter(labels));
+        x.setGranularity(1f);
+        x.setDrawGridLines(false);
+        chart.getAxisRight().setEnabled(false);
+        chart.getAxisLeft().setAxisMinimum(0f);
+        chart.getAxisLeft().removeAllLimitLines();
+        LimitLine ll = new LimitLine(goal, "Goal " + goal);
+        ll.setLineColor(Color.parseColor("#C62828"));
+        ll.setLineWidth(1.5f);
+        ll.enableDashedLine(10f, 8f, 0f);
+        ll.setTextColor(Color.parseColor("#C62828"));
+        chart.getAxisLeft().addLimitLine(ll);
+        chart.getDescription().setEnabled(false);
+        chart.getLegend().setEnabled(false);
+        chart.animateY(800);
+        chart.invalidate();
     }
     private void askAI() {
     }
