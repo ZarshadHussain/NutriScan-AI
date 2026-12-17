@@ -74,11 +74,6 @@ GEMINI_API_KEY=your_key_here
 
 > **Note:** `google-services.json` and `local.properties` are intentionally excluded from the repository to keep secrets private.
 
-## Screenshots
-
-| Home | Scan | History |
-|------|------|---------|
-| ![Home](screenshots/home.png) | ![Scan](screenshots/scan.png) | ![History](screenshots/history.png) |
 
 ## Development Plan
 
@@ -96,11 +91,6 @@ GEMINI_API_KEY=your_key_here
 
 > **Note:** `google-services.json` and `local.properties` are intentionally excluded from the repository to keep secrets private.
 
-## Screenshots
-
-| Home | Scan | History |
-|------|------|---------|
-| ![Home](screenshots/home.png) | ![Scan](screenshots/scan.png) | ![History](screenshots/history.png) |
 
 ## Development Plan
 
