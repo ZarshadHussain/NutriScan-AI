@@ -92,6 +92,28 @@ GEMINI_API_KEY=your_key_here
 | 6 | Weekly summary and Profile |
 | 7 | Testing and polish |
 
+5. Sync Gradle and run the app on an emulator or device
+
+> **Note:** `google-services.json` and `local.properties` are intentionally excluded from the repository to keep secrets private.
+
+## Screenshots
+
+| Home | Scan | History |
+|------|------|---------|
+| ![Home](screenshots/home.png) | ![Scan](screenshots/scan.png) | ![History](screenshots/history.png) |
+
+## Development Plan
+
+| Day | Work |
+|-----|------|
+| 1 | Project setup and Signup |
+| 2 | Login |
+| 3 | Home screen |
+| 4 | Food scan with Gemini AI |
+| 5 | History |
+| 6 | Weekly summary and Profile |
+| 7 | Testing and polish |
+
 ## Author
 
 **Zarshad Hussain**
