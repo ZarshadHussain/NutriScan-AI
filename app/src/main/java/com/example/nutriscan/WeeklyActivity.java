@@ -29,7 +29,7 @@ public class WeeklyActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_weekly);
-
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         chart = findViewById(R.id.barChart);
         tvAvg = findViewById(R.id.tvAvg);
         tvTotal = findViewById(R.id.tvTotal);

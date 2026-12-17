@@ -29,7 +29,7 @@ public class HistoryActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_history);
-
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         tvEmpty = findViewById(R.id.tvEmpty);
         tvCount = findViewById(R.id.tvCount);
         RecyclerView rv = findViewById(R.id.rvHistory);

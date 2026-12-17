@@ -47,7 +47,7 @@ public class ScanActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_scan);
-
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         ivPreview = findViewById(R.id.ivPreview);
         tvStatus = findViewById(R.id.tvStatus);
         tvLabels = findViewById(R.id.tvLabels);
