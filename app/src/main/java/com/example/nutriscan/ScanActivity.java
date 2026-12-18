@@ -69,8 +69,26 @@ public class ScanActivity extends AppCompatActivity {
         btnSave.setOnClickListener(v -> saveToHistory());
 
         findViewById(R.id.btnCamera).setOnClickListener(v -> openCamera());
-        findViewById(R.id.btnGallery).setOnClickListener(v -> galleryLauncher.launch("image/*"));
-    }
+        findViewById(R.id.btnGallery).setOnClickListener(v -> {
+            labelMode = false;
+            galleryLauncher.launch("image/*");
+        });
+        findViewById(R.id.btnLabel).setOnClickListener(v -> {
+            labelMode = true;
+            galleryLauncher.launch("image/*");
+        });
+        findViewById(R.id.btnVoice).setOnClickListener(v -> {
+            android.content.Intent i = new android.content.Intent(
+                    android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+            i.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                    android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+            i.putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT,
+                    "Say what you ate, e.g. 2 roti and daal");
+            try { voiceLauncher.launch(i); }
+            catch (Exception e) {
+                Toast.makeText(this, "Voice input not available", Toast.LENGTH_SHORT).show();
+            }
+        });    }
 
     private void openCamera() {
         try {
