@@ -21,6 +21,7 @@ public class ProfileActivity extends AppCompatActivity {
         ThemeHelper.apply(this);
         setContentView(R.layout.activity_profile);
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+        findViewById(R.id.btnTheme).setOnClickListener(v -> showThemeDialog());
         db = FirebaseFirestore.getInstance();
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         uid = user.getUid();
@@ -67,4 +68,16 @@ public class ProfileActivity extends AppCompatActivity {
                 .addOnFailureListener(e ->
                         Toast.makeText(this, "Save failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
     }
+    private void showThemeDialog() {
+        String[] names = {"Light", "Dark", "Black (AMOLED)"};
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Choose theme")
+                .setSingleChoiceItems(names, ThemeHelper.get(this), (dialog, which) -> {
+                    ThemeHelper.set(this, which);
+                    dialog.dismiss();
+                    recreate();
+                })
+                .show();
+    }
+
 }

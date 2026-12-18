@@ -140,6 +140,17 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTheme"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="14dp"
+                    android:text="App Theme"
+                    android:textColor="@color/green_primary"
+                    app:cornerRadius="14dp"
+                    app:strokeColor="@color/green_primary" />
+
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSaveProfile"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
