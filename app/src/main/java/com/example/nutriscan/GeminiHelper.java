@@ -54,6 +54,28 @@ public class GeminiHelper {
                 cb.onError(e.getMessage() == null ? "Unknown error" : e.getMessage());
             }
         }).start();
+
+    }
+    public static void analyzeText(String description, Callback cb) {
+        String prompt = "You are a nutrition expert. The user described food or a nutrition label: \""
+                + description + "\". Respond with ONLY a JSON object in exactly this format: "
+                + "{\"foodName\":\"...\",\"servingSize\":\"...\",\"calories\":number,\"protein\":number,"
+                + "\"carbs\":number,\"fats\":number,\"advice\":\"one short healthy-eating tip\"}. "
+                + "Protein, carbs and fats in grams.";
+        askText(prompt, new TextCallback() {
+            @Override
+            public void onSuccess(String text) {
+                try {
+                    String t = text.replace("```json", "").replace("```", "").trim();
+                    cb.onSuccess(new JSONObject(t));
+                } catch (Exception e) {
+                    cb.onError("Could not understand AI reply");
+                }
+            }
+
+            @Override
+            public void onError(String message) { cb.onError(message); }
+        });
     }
 
     private static final String MODEL = "gemini-3.5-flash-lite";
