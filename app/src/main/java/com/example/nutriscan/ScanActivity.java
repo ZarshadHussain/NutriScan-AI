@@ -26,7 +26,7 @@ public class ScanActivity extends AppCompatActivity {
     private com.google.android.material.button.MaterialButton btnAnalyze;
     private org.json.JSONObject lastResult;
     private com.google.android.material.button.MaterialButton btnSave;
-
+    private boolean labelMode = false;
     private static final List<String> FOOD_WORDS = Arrays.asList(
             "food", "dish", "cuisine", "meal", "fruit", "vegetable", "ingredient",
             "baked goods", "snack", "dessert", "fast food", "bread", "pizza",
