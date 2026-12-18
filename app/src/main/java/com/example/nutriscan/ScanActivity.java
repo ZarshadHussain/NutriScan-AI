@@ -42,6 +42,14 @@ public class ScanActivity extends AppCompatActivity {
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
                 if (uri != null) showImage(uri);
             });
+    private final ActivityResultLauncher<android.content.Intent> voiceLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), res -> {
+                if (res.getResultCode() == RESULT_OK && res.getData() != null) {
+                    java.util.ArrayList<String> r = res.getData()
+                            .getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS);
+                    if (r != null && !r.isEmpty()) analyzeDescription("Food: " + r.get(0));
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
