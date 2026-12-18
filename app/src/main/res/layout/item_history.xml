@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    app:cardBackgroundColor="#FFFFFF"
+    app:cardBackgroundColor="?attr/cardBg"
     app:cardCornerRadius="18dp"
     app:cardElevation="3dp">
 
@@ -26,7 +26,7 @@
                 android:id="@+id/tvItemName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/green_dark"
+                android:background="?attr/appBg"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -34,7 +34,7 @@
                 android:id="@+id/tvItemDate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/textMuted"
                 android:textSize="12sp" />
 
             <TextView
@@ -42,7 +42,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/textMuted"
                 android:textSize="13sp" />
         </LinearLayout>
 
