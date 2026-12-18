@@ -82,14 +82,14 @@ public class ScanActivity extends AppCompatActivity {
                     android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
             i.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL,
                     android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-            i.putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT,
-                    "Say what you ate, e.g. 2 roti and daal");
-            try { voiceLauncher.launch(i); }
-            catch (Exception e) {
+            i.putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, "Say what you ate, e.g. 2 roti and daal");
+            try {
+                voiceLauncher.launch(i);
+            } catch (Exception e) {
                 Toast.makeText(this, "Voice input not available", Toast.LENGTH_SHORT).show();
             }
-        });    }
-
+        });
+    }
     private void openCamera() {
         try {
             File file = File.createTempFile("scan_", ".jpg", getCacheDir());
@@ -232,28 +232,28 @@ public class ScanActivity extends AppCompatActivity {
         }
     }
 
-    private void analyzeDescription(String description) {
-        tvResult.setText("AI is analyzing...");
-        GeminiHelper.analyzeText(description, new GeminiHelper.Callback() {
-            @Override
-            public void onSuccess(org.json.JSONObject r) {
-                runOnUiThread(() -> {
-                    lastResult = r;
-                    btnSave.setEnabled(true);
-                    tvResult.setText(
-                            r.optString("foodName") + " (" + r.optString("servingSize") + ")\n\n"
-                                    + "Calories: " + r.optInt("calories") + " kcal\n"
-                                    + "Protein: " + r.optDouble("protein") + " g\n"
-                                    + "Carbs: " + r.optDouble("carbs") + " g\n"
-                                    + "Fats: " + r.optDouble("fats") + " g\n\n"
-                                    + "Tip: " + r.optString("advice"));
-                });
-            }
+    private void analyzeDescription(String description){
+            tvResult.setText("AI is analyzing...");
+            GeminiHelper.analyzeText(description, new GeminiHelper.Callback() {
+                @Override
+                public void onSuccess(org.json.JSONObject r) {
+                    runOnUiThread(() -> {
+                        lastResult = r;
+                        btnSave.setEnabled(true);
+                        tvResult.setText(
+                                r.optString("foodName") + " (" + r.optString("servingSize") + ")\n\n"
+                                        + "Calories: " + r.optInt("calories") + " kcal\n"
+                                        + "Protein: " + r.optDouble("protein") + " g\n"
+                                        + "Carbs: " + r.optDouble("carbs") + " g\n"
+                                        + "Fats: " + r.optDouble("fats") + " g\n\n"
+                                        + "Tip: " + r.optString("advice"));
+                    });
+                }
 
-            @Override
-            public void onError(String message) {
-                runOnUiThread(() -> tvResult.setText("AI error: " + message));
-            }
-        });
-    }
+                @Override
+                public void onError(String message) {
+                    runOnUiThread(() -> tvResult.setText("AI error: " + message));
+                }
+            });
+        }
 }
