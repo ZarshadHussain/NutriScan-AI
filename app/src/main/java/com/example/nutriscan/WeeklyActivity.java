@@ -111,6 +111,11 @@ public class WeeklyActivity extends AppCompatActivity {
         chart.getDescription().setEnabled(false);
         chart.getLegend().setEnabled(false);
         chart.animateY(800);
+        int txt = ThemeHelper.get(this) == ThemeHelper.LIGHT
+                ? android.graphics.Color.DKGRAY : android.graphics.Color.WHITE;
+        chart.getXAxis().setTextColor(txt);
+        chart.getAxisLeft().setTextColor(txt);
+        set.setValueTextColor(txt);
         chart.invalidate();
     }
 
