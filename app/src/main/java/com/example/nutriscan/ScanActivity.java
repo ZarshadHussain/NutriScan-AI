@@ -40,7 +40,10 @@ public class ScanActivity extends AppCompatActivity {
 
     private final ActivityResultLauncher<String> galleryLauncher =
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
-                if (uri != null) showImage(uri);
+                if (uri != null) {
+                    if (labelMode) { labelMode = false; readLabel(uri); }
+                    else showImage(uri);
+                }
             });
     private final ActivityResultLauncher<android.content.Intent> voiceLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), res -> {
@@ -185,5 +188,54 @@ public class ScanActivity extends AppCompatActivity {
                     btnSave.setEnabled(true);
                     Toast.makeText(this, "Save failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
                 });
+    }
+    private void readLabel(Uri uri) {
+        selectedUri = uri;
+        ivPreview.setImageURI(uri);
+        tvStatus.setText("Reading nutrition label (on-device OCR)...");
+        try {
+            InputImage image = InputImage.fromFilePath(this, uri);
+            com.google.mlkit.vision.text.TextRecognizer rec =
+                    com.google.mlkit.vision.text.TextRecognition.getClient(
+                            com.google.mlkit.vision.text.latin.TextRecognizerOptions.DEFAULT_OPTIONS);
+            rec.process(image)
+                    .addOnSuccessListener(t -> {
+                        String txt = t.getText().trim();
+                        if (txt.isEmpty()) {
+                            tvStatus.setText("No text found. Try a clearer photo.");
+                        } else {
+                            tvStatus.setText("Label text found \u2713");
+                            analyzeDescription("Nutrition label text: " + txt);
+                        }
+                    })
+                    .addOnFailureListener(e -> tvStatus.setText("OCR failed: " + e.getMessage()));
+        } catch (Exception e) {
+            tvStatus.setText("Could not read image: " + e.getMessage());
+        }
+    }
+
+    private void analyzeDescription(String description) {
+        tvResult.setText("AI is analyzing...");
+        GeminiHelper.analyzeText(description, new GeminiHelper.Callback() {
+            @Override
+            public void onSuccess(org.json.JSONObject r) {
+                runOnUiThread(() -> {
+                    lastResult = r;
+                    btnSave.setEnabled(true);
+                    tvResult.setText(
+                            r.optString("foodName") + " (" + r.optString("servingSize") + ")\n\n"
+                                    + "Calories: " + r.optInt("calories") + " kcal\n"
+                                    + "Protein: " + r.optDouble("protein") + " g\n"
+                                    + "Carbs: " + r.optDouble("carbs") + " g\n"
+                                    + "Fats: " + r.optDouble("fats") + " g\n\n"
+                                    + "Tip: " + r.optString("advice"));
+                });
+            }
+
+            @Override
+            public void onError(String message) {
+                runOnUiThread(() -> tvResult.setText("AI error: " + message));
+            }
+        });
     }
 }
