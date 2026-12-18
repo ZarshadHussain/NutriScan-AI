@@ -6,5 +6,24 @@
     </style>
 
     <style name="Theme.NutriScan" parent="Base.Theme.NutriScan" />
+    <style name="NutriOverlayLight" parent="">
+        <item name="appBg">#E8F5E9</item>
+        <item name="cardBg">#FFFFFF</item>
+        <item name="textStrong">#1B5E20</item>
+        <item name="textMuted">#5F6B63</item>
+    </style>
 
+    <style name="NutriOverlayDark" parent="">
+        <item name="appBg">#121A14</item>
+        <item name="cardBg">#1E2A22</item>
+        <item name="textStrong">#A5D6A7</item>
+        <item name="textMuted">#9DB0A3</item>
+    </style>
+
+    <style name="NutriOverlayBlack" parent="">
+        <item name="appBg">#000000</item>
+        <item name="cardBg">#0D0D0D</item>
+        <item name="textStrong">#81C784</item>
+        <item name="textMuted">#8A9A8F</item>
+    </style>
 </resources>
