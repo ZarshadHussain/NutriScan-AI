@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="appBg" format="color" />
+    <attr name="cardBg" format="color" />
+    <attr name="textStrong" format="color" />
+    <attr name="textMuted" format="color" />
+</resources>
