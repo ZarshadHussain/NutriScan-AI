@@ -18,6 +18,7 @@ public class ProfileActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ThemeHelper.apply(this);
         setContentView(R.layout.activity_profile);
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         db = FirebaseFirestore.getInstance();

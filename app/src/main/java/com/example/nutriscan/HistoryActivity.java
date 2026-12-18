@@ -28,6 +28,7 @@ public class HistoryActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ThemeHelper.apply(this);
         setContentView(R.layout.activity_history);
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         tvEmpty = findViewById(R.id.tvEmpty);

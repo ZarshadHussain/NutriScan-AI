@@ -57,6 +57,7 @@ public class ScanActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ThemeHelper.apply(this);
         setContentView(R.layout.activity_scan);
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         ivPreview = findViewById(R.id.ivPreview);

@@ -21,7 +21,7 @@ public class LoginActivity extends AppCompatActivity {
             finish();
             return;
         }
-
+        ThemeHelper.apply(this);
         setContentView(R.layout.activity_login);
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);

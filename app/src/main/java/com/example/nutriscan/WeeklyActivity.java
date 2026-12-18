@@ -28,6 +28,7 @@ public class WeeklyActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ThemeHelper.apply(this);
         setContentView(R.layout.activity_weekly);
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         chart = findViewById(R.id.barChart);
