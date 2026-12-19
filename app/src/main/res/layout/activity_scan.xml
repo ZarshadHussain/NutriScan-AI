@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/green_light"
+    android:background="?attr/appBg"
     android:fillViewport="true">
 
     <LinearLayout
@@ -59,7 +59,7 @@
             android:layout_marginStart="20dp"
             android:layout_marginTop="-30dp"
             android:layout_marginEnd="20dp"
-            app:cardBackgroundColor="#FFFFFF"
+            app:cardBackgroundColor="?attr/cardBg"
             app:cardCornerRadius="22dp"
             app:cardElevation="8dp">
 
@@ -68,7 +68,6 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="18dp">
-
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
@@ -113,7 +112,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
                     android:text="Take a photo or choose one from your gallery"
-                    android:textColor="@color/green_dark"
+                    android:textColor="?attr/textStrong"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -122,7 +121,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/textMuted"
                     android:textSize="13sp" />
 
                 <LinearLayout
@@ -180,6 +179,7 @@
                         android:text="Voice Input"
                         app:cornerRadius="14dp" />
                 </LinearLayout>
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAnalyze"
                     android:layout_width="match_parent"
@@ -202,13 +202,8 @@
                     android:textColor="@color/green_primary"
                     app:cornerRadius="14dp"
                     app:strokeColor="@color/green_primary" />
-
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
-
-
-
 
         <!-- Result card -->
         <com.google.android.material.card.MaterialCardView
@@ -218,7 +213,7 @@
             android:layout_marginTop="16dp"
             android:layout_marginEnd="20dp"
             android:layout_marginBottom="28dp"
-            app:cardBackgroundColor="#FFFFFF"
+            app:cardBackgroundColor="?attr/cardBg"
             app:cardCornerRadius="22dp"
             app:cardElevation="4dp">
 
@@ -233,7 +228,7 @@
                     android:layout_height="wrap_content"
                     android:letterSpacing="0.08"
                     android:text="AI NUTRITION RESULT"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/textMuted"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -244,7 +239,7 @@
                     android:layout_marginTop="8dp"
                     android:lineSpacingExtra="4dp"
                     android:text="Your result will appear here after analysis."
-                    android:textColor="@color/green_dark"
+                    android:textColor="?attr/textStrong"
                     android:textSize="15sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

@@ -3,8 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/green_light"
-    android:fillViewport="true">
+    android:background="?attr/appBg"    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -53,7 +52,7 @@
             android:layout_marginStart="20dp"
             android:layout_marginEnd="20dp"
             android:layout_marginTop="-50dp"
-            app:cardBackgroundColor="#FFFFFF"
+            android:textColor="?attr/textMuted"
             app:cardCornerRadius="22dp"
             app:cardElevation="8dp">
 
@@ -67,7 +66,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="TODAY'S CALORIES"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/textMuted"
                     android:textSize="12sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.08" />
@@ -78,7 +77,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:text="0 / 2000 kcal"
-                    android:textColor="@color/green_dark"
+                    android:textColor="?attr/textMuted"
                     android:textSize="28sp"
                     android:textStyle="bold" />
 
@@ -99,7 +98,7 @@
                     android:layout_marginTop="10dp"
                     android:text="Scan a meal to start tracking"
                     android:id="@+id/tvRemaining"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/textMuted"
                     android:textSize="13sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -110,7 +109,7 @@
             android:layout_marginStart="24dp"
             android:layout_marginTop="24dp"
             android:text="Quick Actions"
-            android:textColor="@color/green_dark"
+            android:textColor="?attr/textMuted"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -182,7 +181,7 @@
                 android:layout_weight="1"
                 android:clickable="true"
                 android:focusable="true"
-                app:cardBackgroundColor="#FFFFFF"
+                android:textColor="?attr/textMuted"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="4dp">
 
@@ -203,7 +202,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="History"
-                        android:textColor="@color/green_dark"
+                        android:textColor="?attr/textMuted"
                         android:textSize="16sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -217,7 +216,7 @@
                 android:layout_weight="1"
                 android:clickable="true"
                 android:focusable="true"
-                app:cardBackgroundColor="#FFFFFF"
+                android:textColor="?attr/textMuted"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="4dp">
 
@@ -238,7 +237,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="Profile"
-                        android:textColor="@color/green_dark"
+                        android:textColor="?attr/textMuted"
                         android:textSize="16sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -253,7 +252,7 @@
             android:layout_marginTop="6dp"
             android:clickable="true"
             android:focusable="true"
-            app:cardBackgroundColor="#FFFFFF"
+            android:textColor="?attr/textMuted"
             app:cardCornerRadius="20dp"
             app:cardElevation="4dp">
 
@@ -263,10 +262,23 @@
                 android:gravity="center"
                 android:padding="20dp"
                 android:text="Weekly Dashboard"
-                android:textColor="@color/green_dark"
+                android:textColor="?attr/textMuted"
                 android:textSize="16sp"
                 android:textStyle="bold" />
         </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnThemeHome"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:text="Change Theme"
+            android:textColor="@color/green_primary" />
+
+
+
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogout"

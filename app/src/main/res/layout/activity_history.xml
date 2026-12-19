@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/green_light"
+    android:background="?attr/appBg"
     android:orientation="vertical">
 
     <!-- Header -->
@@ -67,7 +67,7 @@
             android:layout_gravity="center"
             android:text="No scans yet.\nScan a meal and save it here."
             android:textAlignment="center"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/textMuted"
             android:textSize="15sp"
             android:visibility="gone" />
     </FrameLayout>
